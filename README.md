@@ -55,9 +55,8 @@ Clean-room pattern to share audience overlaps between partners without exposing 
 
 ## 📂 Other projects
 
-- **[proyecto_integrador_M3](https://github.com/maxifalco18/proyecto_integrador_M3)** — Airbnb NYC pipeline: multi-source ingestion into Snowflake, orchestrated with Airflow, with tests and CI
-- **[proyecto_integrador_M2](https://github.com/maxifalco18/proyecto_integrador_M2)** — E-commerce data warehouse: Python ingestion into PostgreSQL and a dbt star schema
-- **[proyecto_final](https://github.com/maxifalco18/proyecto_final)** — Sales analytics system: Python (OOP, SQLAlchemy) + PostgreSQL, design patterns and advanced SQL
+- **[E-commerce Data Warehouse](https://github.com/maxifalco18/proyecto_integrador_M2)** — dbt star schema on PostgreSQL with price and customer history (SCD Type 2). CI builds it on a real database and checks that revenue survives changes in the source
+- **[Airbnb NYC ELT](https://github.com/maxifalco18/proyecto_integrador_M3)** — Airflow pipeline that ingests a CSV, an API and a web page into Snowflake and models them with SQL, with tests and CI
 
 ## 📜 Certifications
 
