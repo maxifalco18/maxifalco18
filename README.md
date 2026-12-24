@@ -40,7 +40,7 @@ End-to-end data lakehouse on AWS where batch and streaming orders meet in one Go
 Runnable reference for the practices that keep a pipeline trustworthy in production:
 
 - **Data contracts** with quarantine for invalid records (no silent drops)
-- **Idempotent incremental loads:** upserts on the primary key + watermark, committed atomically
+- **Idempotent incremental loads:** upserts on the primary key and a log of processed files, committed atomically
 - **Data quality gates** (freshness, nulls, uniqueness, quarantine ratio) that fail the run or alert
 - **Observability:** JSON logs, run audit table, Slack-compatible alerts; Airflow DAG, tests and CI
 
