@@ -28,11 +28,11 @@ I build data pipelines and make sure they run reliably in production. At Claro A
 
 ### [Cloud Data Lakehouse on AWS — Medallion & Lambda Architecture](https://github.com/maxifalco18/PI_M4)
 
-End-to-end data lake on AWS with batch and streaming paths:
+End-to-end data lakehouse on AWS where batch and streaming orders meet in one Gold layer:
 
-- **Ingestion:** Airbyte (PostgreSQL, REST API) and Apache Kafka for real-time telemetry
-- **Processing:** PySpark on AWS Glue with schema enforcement, deduplication and SCD Type 2 (Delta Lake)
-- **Orchestration & CI/CD:** Apache Airflow on Docker, GitHub Actions
+- **Ingestion:** Airbyte (PostgreSQL, REST API) and Apache Kafka for order events
+- **Processing:** PySpark on AWS Glue with deduplication and SCD Type 2 on customers (Delta Lake)
+- **Orchestration & CI/CD:** Apache Airflow on Docker, unit tests and deploys with GitHub Actions
 - **Governance & serving:** custom data quality framework, KMS / Lake Formation, Amazon Athena
 
 ### [DataOps Reliable Pipeline](https://github.com/maxifalco18/dataops-reliable-pipeline)
@@ -44,11 +44,20 @@ Runnable reference for the practices that keep a pipeline trustworthy in product
 - **Data quality gates** (freshness, nulls, uniqueness, quarantine ratio) that fail the run or alert
 - **Observability:** JSON logs, run audit table, Slack-compatible alerts; Airflow DAG, tests and CI
 
+### [Snowflake + dbt Secure Data Sharing](https://github.com/maxifalco18/snowflake-dbt-secure-data-sharing)
+
+Clean-room pattern to share audience overlaps between partners without exposing personal data:
+
+- **Ingestion:** Snowpipe, `COPY INTO`, Streams and Tasks over an S3 stage
+- **Modeling:** dbt incremental merge, enforced model contracts, reusable macros for PII hashing
+- **Governance:** masking, row access, projection and aggregation policies, exposed through a secure view and share
+- **Local checks:** a DuckDB simulation tests re-runs and small-group suppression without a Snowflake account
+
 ## 📂 Other projects
 
-- **[proyecto_integrador_M3](https://github.com/maxifalco18/proyecto_integrador_M3)** — Airbnb NYC pipeline: multi-source ingestion orchestrated with Airflow, with tests and CI
+- **[proyecto_integrador_M3](https://github.com/maxifalco18/proyecto_integrador_M3)** — Airbnb NYC pipeline: multi-source ingestion into Snowflake, orchestrated with Airflow, with tests and CI
 - **[proyecto_integrador_M2](https://github.com/maxifalco18/proyecto_integrador_M2)** — E-commerce data warehouse: Python ingestion into PostgreSQL and a dbt star schema
-- **[proyecto_final](https://github.com/maxifalco18/proyecto_final)** — Sales analytics system: Python (OOP, SQLAlchemy) + MySQL, design patterns and advanced SQL
+- **[proyecto_final](https://github.com/maxifalco18/proyecto_final)** — Sales analytics system: Python (OOP, SQLAlchemy) + PostgreSQL, design patterns and advanced SQL
 
 ## 📜 Certifications
 
